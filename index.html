@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Dear Mahla — Winter Birthday Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Vazirmatn:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b2a4a 0%, #0d1528 60%, #070c18 100%);
+      color: #f6efe2;
+      font-family: 'Cormorant Garamond', serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 24px 16px;
+      position: relative;
+    }
+    .moon {
+      position: fixed;
+      top: 36px;
+      right: 40px;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff8dc, #f2d28b 65%, rgba(242,210,139,0.2) 100%);
+      box-shadow: 0 0 36px rgba(248, 224, 158, 0.55), 0 0 80px rgba(248, 224, 158, 0.22);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .flake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(108vh) translateX(22px); }
+    }
+    .audio-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      background: rgba(255, 248, 228, 0.14);
+      border: 1px solid rgba(235, 204, 134, 0.45);
+      color: #f7e6bd;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 520px;
+      perspective: 1400px;
+    }
+    .envelope-wrap {
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .envelope-wrap.hidden {
+      display: none;
+    }
+    .envelope-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 7vw, 3.4rem);
+      color: #f8e5b4;
+      text-shadow: 0 0 24px rgba(247, 214, 130, 0.45);
+      margin-bottom: 6px;
+    }
+    .envelope-sub {
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #dce6f7;
+      margin-bottom: 22px;
+    }
+    .envelope {
+      position: relative;
+      margin: 0 auto;
+      width: min(390px, 92vw);
+      height: 245px;
+      background: linear-gradient(160deg, #24375d, #16233e);
+      border: 1px solid rgba(238, 206, 132, 0.45);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(238, 206, 132, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 49%, rgba(238,206,132,0.22) 50%, transparent 51%);
+    }
+    .seal {
+      position: relative;
+      z-index: 3;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffe9a8, #cfa142 70%, #8e671c 100%);
+      box-shadow: 0 0 28px rgba(255, 217, 122, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #241804;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(255, 217, 122, 0.65); }
+      50% { transform: scale(1.06); box-shadow: 0 0 40px rgba(255, 217, 122, 0.95); }
+    }
+    .tap-hint {
+      margin-top: 18px;
+      letter-spacing: 0.12em;
+      font-size: 0.95rem;
+      color: #f3d796;
+    }
+    .card {
+      display: none;
+      background: linear-gradient(170deg, rgba(255, 250, 238, 0.97), rgba(244, 235, 214, 0.95));
+      color: #1d273b;
+      border-radius: 22px;
+      padding: 36px 28px 34px;
+      border: 1px solid rgba(203, 162, 78, 0.55);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      animation: reveal 0.8s ease forwards;
+    }
+    .card.open { display: block; }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(24px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sunflowers {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      letter-spacing: 8px;
+    }
+    .card h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 7vw, 3.3rem);
+      color: #8f6217;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .en-msg {
+      font-size: 1.18rem;
+      line-height: 1.75;
+      color: #26334d;
+      margin-bottom: 22px;
+    }
+    .divider {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c79a3b, transparent);
+      margin: 0 auto 20px;
+    }
+    .fa-msg {
+      font-family: 'Vazirmatn', sans-serif;
+      direction: rtl;
+      font-size: 1.02rem;
+      line-height: 2.05;
+      color: #2b3548;
+      margin-bottom: 20px;
+    }
+    .sign {
+      font-style: italic;
+      color: #7c5617;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="moon"></div>
+  <div class="snow-layer" id="snow"></div>
+  <button class="audio-btn" id="audioBtn" type="button">♪ Play Music</button>
+
+  <main class="scene">
+    <section class="envelope-wrap" id="envelopeWrap">
+      <div class="envelope-title">For Dear Mahla</div>
+      <p class="envelope-sub">A little piece of winter magic awaits...</p>
+      <div class="envelope" id="envelope">
+        <div class="seal">M</div>
+      </div>
+      <p class="tap-hint">✦ Touch the seal to open ✦</p>
+    </section>
+
+    <article class="card" id="card">
+      <div class="sunflowers">❄ 🌻 🌙 🌻 ❄</div>
+      <h1>Happy Birthday, Mahla</h1>
+      <p class="en-msg">
+        Born in the quiet hush of winter, yet carrying the warmth of a sunflower and the grace of the moon.
+        May every snowflake this season bring you gentleness, light, and wishes that quietly come true.
+      </p>
+      <div class="divider"></div>
+      <p class="fa-msg">
+        مهلای عزیزم، تولدت مبارک.<br />
+        تو مثل آفتابگردونی هستی که حتی در سردترین روزهای زمستان هم نور و گرما را با خودش می‌آورد؛
+        ظریف، آرام و درخشان درست مثل ماه در شب‌های برفی. امیدوارم سال جدیدت پر از لحظه‌های لطیف و دلنشین باشد.
+      </p>
+      <p class="sign">With warmth &amp; winter magic ✦</p>
+    </article>
+  </main>
+
+  <script>
+    const snowContainer = document.getElementById('snow');
+    for (let i = 0; i < 42; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'flake';
+      const size = 2 + Math.random() * 4.5;
+      flake.style.width = size + 'px';
+      flake.style.height = size + 'px';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.opacity = (0.35 + Math.random() * 0.65).toFixed(2);
+      flake.style.animationDuration = (6 + Math.random() * 8).toFixed(1) + 's';
+      flake.style.animationDelay = (-Math.random() * 10).toFixed(1) + 's';
+      snowContainer.appendChild(flake);
+    }
+
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+    const notes = [523.25, 659.25, 783.99, 987.77, 880.0, 783.99, 659.25, 587.33];
+    let step = 0;
+
+    function playNote(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.6);
+    }
+
+    function startMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (musicTimer) clearInterval(musicTimer);
+      playNote(notes[step % notes.length]);
+      step++;
+      musicTimer = setInterval(() => {
+        playNote(notes[step % notes.length]);
+        step++;
+      }, 950);
+      isPlaying = true;
+      audioBtn.textContent = '♪ Pause Music';
+    }
+
+    function stopMusic() {
+      if (musicTimer) clearInterval(musicTimer);
+      musicTimer = null;
+      isPlaying = false;
+      audioBtn.textContent = '♪ Play Music';
+    }
+
+    const audioBtn = document.getElementById('audioBtn');
+    audioBtn.addEventListener('click', () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    const envelopeWrap = document.getElementById('envelopeWrap');
+    const card = document.getElementById('card');
+    envelopeWrap.addEventListener('click', () => {
+      envelopeWrap.classList.add('hidden');
+      card.classList.add('open');
+      startMusic();
+    });
+  </script>
+</body>
+</html>
